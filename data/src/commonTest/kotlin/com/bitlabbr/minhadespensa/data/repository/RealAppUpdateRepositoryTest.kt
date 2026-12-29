@@ -52,7 +52,7 @@ class RealAppUpdateRepositoryTest {
             onChunkReceived: suspend (bytes: ByteArray) -> Unit,
         ): Result<Unit> {
             onProgress(0.5f)
-            onChunkReceived("apk-bytes".toByteArray())
+            onChunkReceived("apk-bytes".encodeToByteArray())
             onProgress(1.0f)
             return Result.success(Unit)
         }
