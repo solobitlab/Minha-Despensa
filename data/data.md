@@ -34,7 +34,6 @@ data/src/commonMain/kotlin/com/bitlabbr/minhadespensa/data/
 
 Platform-specific source sets:
 *   `data/src/androidMain/`: Android `actual` implementation of `ImageProcessor` utilizing Android `Bitmap` and `ExifInterface`; `PeriodicSyncWorker` background sync scheduler via AndroidX WorkManager (configured with `NetworkType.CONNECTED` and `setRequiresBatteryNotLow(true)` constraints).
-*   `data/src/iosMain/`: iOS `actual` implementation of `ImageProcessor` utilizing `UIKit` and `CoreGraphics`.
 
 ---
 
@@ -247,7 +246,7 @@ Implement domain contracts with encapsulated state, logging, input validation, a
     *   Implements `HouseholdRepository`: `observeActiveHousehold`, `getActiveHousehold`, `getUserHouseholds`, `createHousehold`, `updateHousehold`, `joinHousehold`, `leaveHousehold`, `regenerateInviteCode`, `removeMember`, `switchActiveHousehold`.
 *   **`RealAppUpdateRepository` (`repository/RealAppUpdateRepository.kt`)**:
     *   Implements `AppUpdateRepository` orchestrating in-app software distribution checks and downloads:
-        *   `isSelfUpdateSupported()`: Delegates to platform provider (`true` on Android, `false` on iOS).
+        *   `isSelfUpdateSupported()`: Delegates to platform provider (`true` on Android).
         *   `checkForUpdates()`: Calls `AppUpdateRemoteDataSource.getLatestVersion()`, compares `versionCode > currentVersionCode`, and returns `AppVersionInfo` with `isUpdateAvailable`.
         *   `downloadAndInstall()`: Streams APK chunks via `ByteReadChannel` through `packageInstaller.openApkFile()`, tracking download percentage and invoking the platform package installer.
 *   **`RealSupportRepository` (`repository/RealSupportRepository.kt`)**:
@@ -297,7 +296,6 @@ The test suite resides in `data/src/commonTest/` and `data/src/androidUnitTest/`
 *   **`RoomInvoiceRepositoryTest`**: Tests invoice QR code parsing delegation and atomic bulk pantry import with SQLite in-memory: creating new catalog products, reusing existing products by matching EAN or name, inserting pantry items, recording latest price history and purchase movements in `pantry_movements`.
 *   **`KtorInvoiceRemoteDataSourceTest`**: Tests HTTP JSON request payload serialization, endpoint routing, and error status handling using Ktor's `MockEngine`.
 *   **`AndroidHttpClientEngineTest`**: Tests Android platform OkHttp engine instantiation, custom `X509TrustManager` fallback for `*.domus.arpa` and development CAs, and dev hostname verification (`isTrustedDevHostname`).
-*   **Networking & Darwin TLS Parity**: The Ktor Darwin engine (`HttpClientEngineFactory.ios.kt`) implements `handleChallenge` intercepting `NSURLAuthenticationMethodServerTrust` for development hostnames (`isTrustedDevHostname` covering `*.domus.arpa`, `localhost`, etc.) and using `credentialForTrust(serverTrust)` to enable seamless simulator and local device authentication without manual root certificate installs.
 *   **`KtorAuthAndSyncRemoteDataSourceTest`**: Tests HTTP JSON request and response envelope serialization (`ApiResponseDto<T>`), endpoint routing, error status extraction (`ApiErrorResponseDto`), and delta pull/push parsing with Ktor `MockEngine`.
 *   **`InvoiceMapperTest`**: Tests mapping between remote DTOs and domain models (`Invoice`, `InvoiceItem`) and measurement unit normalization (`parseMeasureUnit`).
 *   **`RealAppUpdateRepositoryTest`**: Tests in-app update check logic, platform support gating, remote version parsing and comparison against local version code, APK chunk streaming with download progress callback assertions, and package installer invocation.
@@ -305,6 +303,6 @@ The test suite resides in `data/src/commonTest/` and `data/src/androidUnitTest/`
 *   **`RoomSyncAndAuthRepositoryTest`**: Tests `RoomAuthRepository` session lifecycle, `RoomHouseholdRepository` tenant management, and `RoomSyncRepository` bidirectional sync: outbox initial queueing, atomic product ID remapping protecting child foreign keys from `ON DELETE CASCADE`, LWW pulled entity application, outbox flushing before switch, and multi-tenant cache cleanup.
 *   **`DataConsistencyTest`**: Cross-repository integration tests validating database cascade deletions, foreign key enforcement, and end-to-end multi-table transactions.
 *   **`ConvertersTest`**: Tests Room type conversion for Instant and MeasureUnit.
-*   **`AndroidImageProcessorTest` & `IosImageProcessorTest`**: Platform-specific thumbnail processing tests.
+*   **`AndroidImageProcessorTest`**: Platform-specific thumbnail processing tests.
 
 All tests in `:data` run under Gradle via `./gradlew :data:test` and `./gradlew :data:testDebugUnitTest`.

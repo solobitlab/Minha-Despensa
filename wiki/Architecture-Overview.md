@@ -10,7 +10,7 @@ O projeto é dividido em módulos Gradle independentes, garantindo isolamento de
 
 ```text
 ┌───────────────────────────────────────────────┐
-│                  :composeApp                  │  Ponto de entrada (Android & iOS), DI bootstrap
+│                  :composeApp                  │  Ponto de entrada (Android), DI bootstrap
 └───────────────────────┬───────────────────────┘
                         ▼
 ┌───────────────────────────────────────────────┐
@@ -38,7 +38,7 @@ Além do banco de dados local Room, a camada `:data` integra-se de forma resilie
 
 ```text
 ┌────────────────────────────────────────────────────────────────────────┐
-│                   Dispositivo Móvel (Android / iOS)                    │
+│                   Dispositivo Móvel (Android)                          │
 │                                                                        │
 │   ┌─────────────────────┐                 ┌────────────────────────┐   │
 │   │   Room SQLite       │◄───(LWW)────────┤ SyncCoordinator        │   │

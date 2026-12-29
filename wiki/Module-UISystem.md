@@ -1,6 +1,6 @@
 # 🎨 Módulo :uisystem (Interface & Design System)
 
-O módulo `:uisystem` é a camada de apresentação em **Compose Multiplatform**, compartilhada entre Android e iOS. Ele adota uma arquitetura estritamente **Bottom-Up** (Atomics -> Molecules -> Feature Screens).
+O módulo `:uisystem` é a camada de apresentação em **Compose Multiplatform**, usada no Android. Ele adota uma arquitetura estritamente **Bottom-Up** (Atomics -> Molecules -> Feature Screens).
 
 ---
 
@@ -45,7 +45,7 @@ O aplicativo utiliza uma identidade visual baseada em profundidade e vidro fosco
 * Gestão de despensa ativa, listagem de outras despensas da família e criação rápida.
 * Código de convite amigável (`CASA-XXXXXXXX`) com cópia em um toque e feedback háptico.
 * Indicador de sincronização em tempo real (`SyncState`) e acionamento manual de sincronização.
-* Seção de Atualização de Software (`AppUpdateSection`): exclusiva para Android, exibe a versão instalada, consulta a versão mais recente no servidor Domus, exibe changelog, barra de progresso linear de download do APK e dispara o instalador nativo. No iOS, a seção é ocultada automaticamente.
+* Seção de Atualização de Software (`AppUpdateSection`): exclusiva para Android, exibe a versão instalada, consulta a versão mais recente no servidor Domus, exibe changelog, barra de progresso linear de download do APK e dispara o instalador nativo.
 
 ---
 

@@ -10,7 +10,7 @@
 
 **MinhaDespensa** is a Kotlin Multiplatform application for household inventory, grocery shopping, budget control, and price management.
 
-The project connects the main stages of the household shopping cycle — **product catalog, shopping lists, purchases, price history, and pantry inventory** — in a single local-first application for Android and iOS.
+The project connects the main stages of the household shopping cycle — **product catalog, shopping lists, purchases, price history, and pantry inventory** — in a single local-first application for Android.
 
 > The project originally started as a smart shopping cart calculator focused on avoiding surprises at checkout. It has since evolved into a broader household inventory and grocery management platform.
 
@@ -261,7 +261,7 @@ The `:core` domain layer defines 17 use cases that orchestrate application logic
 
 | Feature | Status |
 |---|---|
-| Kotlin Multiplatform Android/iOS foundation | ✅ Implemented |
+| Kotlin Multiplatform Android foundation | ✅ Implemented |
 | Compose Multiplatform UI | ✅ Implemented |
 | Clean Architecture + MVVM | ✅ Implemented |
 | Koin dependency injection | ✅ Implemented |
@@ -442,16 +442,17 @@ Soft deletion is also supported through `isDeleted`, allowing deleted records to
 
 Product image handling is designed for Kotlin Multiplatform.
 
-The shared domain exposes an image-processing abstraction while Android and iOS provide platform-specific implementations.
+The shared domain exposes an image-processing abstraction while Android provides the platform-specific implementation.
 
 ```text
 commonMain
     │
     ▼
 ImageProcessor
-   /          \
-Android       iOS
-Bitmap        UIImage
+    │
+    ▼
+Android
+Bitmap
 ```
 
 The current image pipeline supports thumbnail-oriented processing and compressed product media storage.
@@ -460,7 +461,7 @@ The current image pipeline supports thumbnail-oriented processing and compressed
 
 # 🎨 UI & Design System
 
-The UI is built with **Compose Multiplatform** and uses a shared design system for Android and iOS.
+The UI is built with **Compose Multiplatform** and uses a shared design system for Android.
 
 The `:uisystem` module contains:
 
@@ -495,7 +496,6 @@ These components are used to maintain a consistent glass-inspired visual hierarc
 | Language | Kotlin |
 | Multiplatform | Kotlin Multiplatform |
 | Android | Android / Jetpack |
-| iOS | Kotlin Multiplatform + native iOS APIs |
 | UI | Compose Multiplatform |
 | Architecture | Clean Architecture + MVVM |
 | Dependency Injection | Koin |
@@ -507,7 +507,6 @@ These components are used to maintain a consistent glass-inspired visual hierarc
 | UUID | kotlin.uuid |
 | Logging | Custom `AppLogger` abstraction |
 | Android image processing | Bitmap / ExifInterface |
-| iOS image processing | UIImage / CoreGraphics |
 
 ---
 
@@ -545,8 +544,7 @@ MinhaDespensa/
 │       │           ├── repository/
 │       │           └── di/
 │       │
-│       ├── androidMain/
-│       └── iosMain/
+│       └── androidMain/
 │
 ├── uisystem/
 │   └── src/
@@ -561,8 +559,6 @@ MinhaDespensa/
 │                   │   └── product/
 │                   ├── theme/
 │                   └── di/
-│
-├── iosApp/
 │
 └── README.md
 ```
@@ -641,7 +637,6 @@ These mechanisms provide a foundation that may be used in future synchronization
 ## Prerequisites
 
 - Android Studio or IntelliJ IDEA with Kotlin Multiplatform support
-- Xcode for iOS development
 - JDK 17 or newer
 - Android SDK
 - Kotlin Multiplatform tooling configured
@@ -660,14 +655,6 @@ Open the project in Android Studio or IntelliJ IDEA and wait for Gradle synchron
 ## Android
 
 Select the `composeApp` Android run configuration and launch the project on an emulator or physical device.
-
----
-
-## iOS
-
-Open the iOS project/workspace in Xcode or use an available Kotlin Multiplatform iOS run configuration from the IDE.
-
-An Apple development environment is required to build and run the iOS target.
 
 ---
 

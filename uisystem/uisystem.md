@@ -2,7 +2,7 @@
 
 ## 1. Module Purpose & Scope
 
-The `:uisystem` module is a Compose Multiplatform (Android & iOS) design system and presentation layer for the **Minha Despensa** application. It implements a strict **Bottom-Up Architecture** and MVVM pattern, delivering:
+The `:uisystem` module is a Compose Multiplatform (Android) design system and presentation layer for the **Minha Despensa** application. It implements a strict **Bottom-Up Architecture** and MVVM pattern, delivering:
 
 1. **Agnostic Design System Tokens & Atomics:** Centralized palette, typography tokens, glassmorphism containers, buttons, text fields, badges, and dialogs.
 2. **Domain-Specific Molecules & Sheets:** Reusable cards, filter bars, camera-driven barcode scanners, and a unified product registration sheet.
@@ -174,7 +174,7 @@ Provides an integrated channel for users to submit feedback and bug reports, rec
 - **`SupportFeedbackSection`:** Secondary glass card placed in `HouseholdAccountScreen` exposing action buttons to open the report dialog and export diagnostic logs via the native OS share sheet. Also renders a prominent warning banner when a crash report from a previous session (`pending_crash.txt`) is detected on startup.
 - **`BugReportDialog`:** Modal dialog supporting category selection (`BUG`, `SUGGESTION`, `QUESTION`, `CRASH`), title (3..255 chars), detailed description (min 5 chars), optional user contact, and an opt-in toggle to include device diagnostic logs (1500-entry ring buffer). Upon successful submission, displays an official protocol receipt (`BUG-YYYYMMDD-XXXX`).
 - **Post-Crash Recovery Flow:** Detects crashes captured by the uncaught exception handler from previous runs, pre-fills the report category as `CRASH` with the stack trace, and automatically clears the pending crash file upon successful submission or manual dismissal.
-- **Log Sharing:** Triggers native OS share sheet (`FileProvider` on Android, `UIActivityViewController` on iOS) to share diagnostic ring buffer logs as a plain text file.
+- **Log Sharing:** Triggers native OS share sheet (`FileProvider` on Android) to share diagnostic ring buffer logs as a plain text file.
 
 ---
 

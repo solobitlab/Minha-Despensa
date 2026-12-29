@@ -9,7 +9,7 @@ The `:core` module serves as the central domain layer for the **Minha Despensa**
 Following **Clean Architecture** principles, the `:core` module has **zero dependencies on outer layers** (such as `:data` or `:uisystem`). It is completely framework-independent, with persistence and UI details abstracted behind interfaces.
 
 Key technologies and architectural characteristics include:
-*   **Kotlin Multiplatform (KMP)**: Enables full domain logic sharing between Android and iOS.
+*   **Kotlin Multiplatform (KMP)**: Enables full domain logic sharing on Android.
 *   **Coroutines & Reactive Streams**: Utilizes `kotlinx.coroutines.core` and `Flow` for reactive, asynchronous data streams.
 *   **Serialization**: Uses `kotlinx.serialization.json` for domain model serialization.
 *   **Dependency Injection**: Integrates `koin-core` (exposed via `api`), allowing downstream modules to register and consume domain use cases and qualifiers.
@@ -22,7 +22,7 @@ Key technologies and architectural characteristics include:
 
 ### Build Configuration (`core/build.gradle.kts`)
 *   `androidLibrary`: Configures Android library target.
-*   `kotlinMultiplatform`: Targets Android (`JVM 11`) and iOS (`iosX64`, `iosArm64`, `iosSimulatorArm64` with static framework `Core`).
+*   `kotlinMultiplatform`: Targets Android (`JVM 11`).
 
 ### Dependencies:
 *   `api(libs.koin.core)`: Exposed to consumers for dependency injection definitions.
