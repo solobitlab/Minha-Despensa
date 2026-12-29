@@ -90,7 +90,7 @@ class RoomCatalogRepository(
             val updated = softDeletedMatch.copy(
                 name = trimmed,
                 isDeleted = false,
-                updatedAt = maxOf(updatedAt, softDeletedMatch.updatedAt),
+                updatedAt = maxOf(updatedAt, softDeletedMatch.updatedAt + 1),
             )
             categoryDao.insertOrUpdate(updated)
             outboxEnqueuer.enqueueCategory(updated)
