@@ -19,6 +19,6 @@
 ---
 
 ### 🔗 Links Rápidos
-* [Repositório Principal](https://github.com/bitlabbr/Minha-Despensa)
-* [Releases & APKs](https://github.com/bitlabbr/Minha-Despensa/releases)
-* [Issues & Backlog](https://github.com/bitlabbr/Minha-Despensa/issues)
+* [Repositório Principal](https://github.com/solobitlab/Minha-Despensa)
+* [Releases & APKs](https://github.com/solobitlab/Minha-Despensa/releases)
+* [Issues & Backlog](https://github.com/solobitlab/Minha-Despensa/issues)
