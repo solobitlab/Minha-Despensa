@@ -31,12 +31,6 @@ plugins {
 
 kotlin {
     androidTarget { compilerOptions { jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_11) } }
-    listOf(iosX64(), iosArm64(), iosSimulatorArm64()).forEach {
-        it.binaries.framework {
-            baseName = "uisystem"
-            isStatic = true
-        }
-    }
 
     sourceSets {
         commonMain.dependencies {
@@ -75,9 +69,6 @@ kotlin {
 
             // Google ML Kit
             implementation(libs.google.mlkit.barcode.scanning)
-        }
-
-        iosMain.dependencies {
         }
     }
 }

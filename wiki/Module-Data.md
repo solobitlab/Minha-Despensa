@@ -6,7 +6,7 @@ O módulo `:data` é o responsável por toda a infraestrutura de dados local da 
 
 ## 🗃️ Base de Dados Room (Schema v9)
 
-A persistência utiliza **Room Multiplatform** com o driver nativo **`BundledSQLiteDriver`**, garantindo paridade total entre Android e iOS.
+A persistência utiliza **Room Multiplatform** com o driver nativo **`BundledSQLiteDriver`** no Android.
 
 ### Entidades do Banco:
 * `catalog_products`: Informações cadastrais de produtos com índice único no campo `ean`.

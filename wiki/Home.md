@@ -1,6 +1,6 @@
 # 🛒 Bem-vindo à Wiki do Minha Despensa
 
-O **Minha Despensa** é uma aplicação **Kotlin Multiplatform (Android & iOS)** desenvolvida com foco em arquitetura Local-First para gerenciamento integrado de despensa doméstica, listas de compras, histórico de preços e controle orçamentário.
+O **Minha Despensa** é uma aplicação **Kotlin Multiplatform (Android)** desenvolvida com foco em arquitetura Local-First para gerenciamento integrado de despensa doméstica, listas de compras, histórico de preços e controle orçamentário.
 
 ---
 
@@ -46,9 +46,9 @@ Navegue pelos tópicos usando o menu lateral ou pelos atalhos abaixo:
 | :--- | :--- |
 | **Linguagem** | Kotlin 2.x |
 | **Multiplataforma** | Kotlin Multiplatform (KMP) |
-| **Interface** | Compose Multiplatform (Android / iOS) |
+| **Interface** | Compose Multiplatform (Android) |
 | **Banco de Dados** | Room KMP v9 + Bundled SQLite Driver |
-| **Networking & OTA** | Ktor Client (CIO / OkHttp / Darwin) + SSE/Streaming |
+| **Networking & OTA** | Ktor Client (CIO / OkHttp) + SSE/Streaming |
 | **Injeção de Dependência** | Koin Multiplatform |
 | **Programação Reativa** | Kotlin Coroutines + Flow / StateFlow |
 | **Serialização** | kotlinx.serialization |

@@ -21,9 +21,6 @@
  *   Full license: https://creativecommons.org/licenses/by-nc/4.0/legalcode
  */
 
-import org.jetbrains.kotlin.gradle.targets.native.tasks.KotlinNativeTest
-
-
 plugins {
     alias(libs.plugins.kotlinMultiplatform)
     alias(libs.plugins.androidLibrary)
@@ -37,13 +34,6 @@ kotlin {
         compilerOptions {
             jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_11)
             freeCompilerArgs.add("-Xexpect-actual-classes")
-        }
-    }
-
-    listOf(iosX64(), iosArm64(), iosSimulatorArm64()).forEach {
-        it.binaries.framework {
-            baseName = "data"
-            isStatic = true
         }
     }
 
@@ -72,10 +62,6 @@ kotlin {
         androidMain.dependencies {
             api(libs.ktor.client.okhttp)
             implementation(libs.androidx.work.runtime)
-        }
-
-        iosMain.dependencies {
-            api(libs.ktor.client.darwin)
         }
 
         commonTest.dependencies {
@@ -127,23 +113,4 @@ dependencies {
 
     // Android
     add("kspAndroid", libs.room.compiler)
-
-    // IOS
-    add("kspIosX64", libs.room.compiler)
-    add("kspIosArm64", libs.room.compiler)
-    add("kspIosSimulatorArm64", libs.room.compiler)
-    add("kspCommonMainMetadata", libs.room.compiler)
-}
-
-tasks.withType<KotlinNativeTest>().configureEach {
-    val testTask = this
-    val resourcesPath = project.file("src/commonTest/resources")
-
-    doFirst {
-        val destination = testTask.executable.parentFile
-        if (resourcesPath.exists() && destination != null) {
-            println("[Minha Despensa] Setting iOS resources...")
-            resourcesPath.copyRecursively(destination, overwrite = true)
-        }
-    }
 }

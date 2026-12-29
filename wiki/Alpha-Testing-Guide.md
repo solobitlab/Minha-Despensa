@@ -347,8 +347,6 @@ Este documento é o roteiro oficial passo a passo para validar tanto as funciona
      * Surge um card destacado informando a nova versão e o resumo das novidades (*Changelog*).
      * Ao tocar em **`Baixar e Atualizar`**, a barra de progresso linear exibe o percentual do download em tempo real (`Baixando atualização (X%)...`).
      * Ao término do download, o instalador nativo do Android é disparado solicitando a confirmação de atualização do aplicativo.
-   * No iPhone (iOS):
-     * A seção de Atualização de Software permanece 100% invisível.
 
 ---
 
