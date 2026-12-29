@@ -114,3 +114,11 @@ dependencies {
     // Android
     add("kspAndroid", libs.room.compiler)
 }
+
+// Unit tests run on the host JVM, where the Android artifact has no native SQLite library.
+configurations.matching { it.name.endsWith("UnitTestRuntimeClasspath") }.configureEach {
+    resolutionStrategy.dependencySubstitution {
+        substitute(module("androidx.sqlite:sqlite-bundled-android"))
+            .using(module("androidx.sqlite:sqlite-bundled-jvm:${libs.versions.sqliteBundled.get()}"))
+    }
+}
