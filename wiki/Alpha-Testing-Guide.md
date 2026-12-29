@@ -8,7 +8,7 @@ Este documento é o roteiro oficial passo a passo para validar tanto as funciona
 
 ## 📲 Como Instalar e Configurar no Android
 
-1. Baixe o pacote oficial **`composeApp-release.apk`** na página da [Release v1.2.0-alpha](https://github.com/bitlabbr/Minha-Despensa/releases/tag/v1.2.0-alpha).
+1. Baixe o pacote oficial **`composeApp-release.apk`** na página da [Release v1.2.0-alpha](https://github.com/solobitlab/Minha-Despensa/releases/tag/v1.2.0-alpha).
 2. No celular Android (compatível com Android 8.0 / API 26 ou superior), toque na notificação de download ou abra o arquivo pelo gerenciador de arquivos.
 3. Se o sistema exibir um aviso de segurança sobre fontes desconhecidas, autorize a instalação para o navegador ou gerenciador utilizado.
 4. Conclua a instalação e abra o aplicativo **Minha Despensa**.
@@ -359,7 +359,7 @@ Se durante os testes você encontrar algum comportamento inesperado, erro visual
 1. Anote o que aconteceu e o modelo do seu celular Android (marca, modelo e versão do Android).
 2. Tire uma captura de tela (*screenshot*) ou grave a tela demonstrando o fluxo.
 3. Abra uma issue diretamente no nosso repositório:  
-   👉 **[Abrir Nova Issue no GitHub](https://github.com/bitlabbr/Minha-Despensa/issues/new)**  
+   👉 **[Abrir Nova Issue no GitHub](https://github.com/solobitlab/Minha-Despensa/issues/new)**  
    *(Ou envie as anotações e prints diretamente para o desenvolvedor responsável)*.
 
 Obrigado por ajudar a construir o **Minha Despensa**! 💙🚀

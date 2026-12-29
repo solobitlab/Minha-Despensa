@@ -4,7 +4,7 @@
 > **Build (VersionCode):** `5`  
 > **Data de Lançamento:** 29 de Outubro de 2026  
 > **Plataformas:** Android (APK In-App OTA) & iOS (Compose Multiplatform)  
-> **Repositório:** [bitlabbr/Minha-Dispensa](https://github.com/bitlabbr/Minha-Dispensa)
+> **Repositório:** [solobitlab/Minha-Despensa](https://github.com/solobitlab/Minha-Despensa)
 
 ---
 
