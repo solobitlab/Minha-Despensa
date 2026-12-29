@@ -72,8 +72,8 @@ interface ProductCategoryDao {
     @Query(
         """
         UPDATE product_categories 
-        SET name = :name, isDefault = :isDefault, updatedAt = :updatedAt, isDeleted = :isDeleted 
-        WHERE id = :id AND updatedAt <= :updatedAt
+        SET name = :name, isDefault = :isDefault, updatedAt = :updatedAt, isDeleted = :isDeleted
+        WHERE id = :id AND (updatedAt < :updatedAt OR (updatedAt = :updatedAt AND isDeleted = 0 AND :isDeleted = 1))
         """
     )
     suspend fun updateIfNewer(

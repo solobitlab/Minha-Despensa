@@ -37,6 +37,7 @@ import com.bitlabbr.minhadespensa.data.local.entity.CatalogProductEntity
 import com.bitlabbr.minhadespensa.data.local.entity.MonthlyBudgetEntity
 import com.bitlabbr.minhadespensa.data.local.entity.PantryItemEntity
 import com.bitlabbr.minhadespensa.data.local.entity.PriceEntryEntity
+import com.bitlabbr.minhadespensa.data.local.entity.ProductCategoryEntity
 import com.bitlabbr.minhadespensa.data.local.entity.ProductMediaEntity
 import com.bitlabbr.minhadespensa.data.local.getTestDatabaseBuilder
 import com.bitlabbr.minhadespensa.data.remote.AuthRemoteDataSource
@@ -44,6 +45,7 @@ import com.bitlabbr.minhadespensa.data.remote.HouseholdRemoteDataSource
 import com.bitlabbr.minhadespensa.data.remote.SyncRemoteDataSource
 import com.bitlabbr.minhadespensa.data.remote.dto.AuthResponseDto
 import com.bitlabbr.minhadespensa.data.remote.dto.CatalogProductSyncDto
+import com.bitlabbr.minhadespensa.data.remote.dto.CategorySyncDto
 import com.bitlabbr.minhadespensa.data.remote.dto.HouseholdDto
 import com.bitlabbr.minhadespensa.data.remote.dto.PantryItemSyncDto
 import com.bitlabbr.minhadespensa.data.remote.dto.PriceEntrySyncDto
@@ -625,6 +627,35 @@ class RoomSyncAndAuthRepositoryTest : BaseTest() {
         val localMedia = db.productMediaDao().getByProductId(prodId)
         assertNotNull(localMedia)
         assertTrue(testImageBytes.contentEquals(localMedia.blob))
+    }
+
+    @Test
+    fun syncRepository_sync_doesNotReactivateDeletedCategoryWithSameTimestamp() = runTest {
+        authRepository.register("Test", "test@example.com", "pass123").getOrThrow()
+        db.pendingSyncDao().clearAll()
+
+        val categoryId = "00000000-0000-0000-0000-000000000401"
+        val deletedAt = getCurrentTime()
+        db.categoryDao().insertOrUpdate(
+            ProductCategoryEntity(
+                id = categoryId,
+                name = "Congelados",
+                isDefault = false,
+                updatedAt = deletedAt,
+                isDeleted = true,
+            ),
+        )
+        pullResponseToReturn = SyncPullResponseDto(
+            serverTimestamp = deletedAt,
+            currentVersion = 10L,
+            categories = listOf(
+                CategorySyncDto(id = categoryId, name = "Congelados", updatedAt = deletedAt, isDeleted = false),
+            ),
+        )
+
+        syncRepository.sync().getOrThrow()
+
+        assertEquals(true, db.categoryDao().findById(categoryId)?.isDeleted)
     }
 
     @Test
