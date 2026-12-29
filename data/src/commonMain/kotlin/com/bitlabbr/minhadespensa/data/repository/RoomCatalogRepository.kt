@@ -303,7 +303,7 @@ class RoomCatalogRepository(
             val updated = matchingDeleted.copy(
                 name = trimmedName,
                 isDeleted = false,
-                updatedAt = maxOf(category.updatedAt, matchingDeleted.updatedAt),
+                updatedAt = maxOf(category.updatedAt, matchingDeleted.updatedAt + 1),
             )
             categoryDao.insertOrUpdate(updated)
             outboxEnqueuer.enqueueCategory(updated)

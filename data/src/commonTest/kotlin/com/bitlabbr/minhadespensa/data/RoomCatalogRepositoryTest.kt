@@ -1256,6 +1256,42 @@ class RoomCatalogRepositoryTest : BaseTest() {
         assertTrue(migratedProd.updatedAt >= deleteTime)
     }
 
+    @OptIn(ExperimentalUuidApi::class)
+    @Test
+    fun `saveCategory should recreate a deleted category with a timestamp newer than the deletion`() = runTest {
+        val deleteTime = getCurrentTime()
+        val category = com.bitlabbr.minhadespensa.core.domain.model.ProductCategory(
+            id = Uuid.random().toString(),
+            name = "Congelados",
+            isDefault = false,
+            updatedAt = deleteTime - 10_000L,
+            isDeleted = false,
+        )
+
+        // Recriação com o mesmo timestamp da exclusão e com relógio atrasado
+        for (recreateTime in listOf(deleteTime, deleteTime - 5_000L)) {
+            catalogRepository.saveCategory(category)
+            val savedAt = db.categoryDao().findById(category.id)!!.updatedAt
+            val deletedAt = maxOf(deleteTime, savedAt)
+            catalogRepository.deleteCategory(
+                id = category.id,
+                categoryName = category.name,
+                fallbackCategory = CoreConstants.Product.DEFAULT_CATEGORY,
+                updatedAt = deletedAt,
+            )
+            db.pendingSyncDao().clearAll()
+
+            catalogRepository.saveCategory(category.copy(updatedAt = recreateTime))
+
+            val stored = db.categoryDao().findById(category.id)!!
+            assertFalse(stored.isDeleted)
+            assertTrue(stored.updatedAt > deletedAt)
+
+            val queued = db.pendingSyncDao().getAllPending().single { it.entityId == category.id }
+            assertEquals(stored.updatedAt, queued.updatedAt)
+        }
+    }
+
     @Test
     fun `renameCategory and deleteCategory should reject modifying default Outros category`() = runTest {
         val now = getCurrentTime()
